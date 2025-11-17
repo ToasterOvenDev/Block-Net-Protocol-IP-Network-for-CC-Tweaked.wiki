@@ -1,17 +1,17 @@
 # Network Setup
 
-## [Wired](url)
+## Wired
 
-### [Routers](url)
+### Routers
 
-### [Switches](url)
+### Switches
 
-### [Clients](url)
+### Clients
 
-### [Servers](url)
+### Servers
 
-## [Wireless](url)
+## Wireless
 
-### [Clients](url)
+### Clients
 
-### [Cell Towers](url)
+### Cell Towers
