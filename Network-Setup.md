@@ -90,6 +90,8 @@ In the future, I will add NAT to wired routers to make it less tedious to make a
 
 As for other routers that are not central routers, they need to know all subnets that come behind them (behind meaning relative to the central router) and have a default route pointing toward the central router or network (This applies to central networks, too, with all routers pointing to the true central router)
 
+To learn how to configure the devices look at their associated headings on this page
+
 #### Examples
  
 ###### Small Network Topology Example
