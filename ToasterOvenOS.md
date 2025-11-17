@@ -1,0 +1,9 @@
+# ToasterOvenOS
+
+ToasterOvenOS is just a GUI version of Client that I've now dubbed ToasterOvenOS
+
+# Features
+
+# Dependencies
+
+# Apps
