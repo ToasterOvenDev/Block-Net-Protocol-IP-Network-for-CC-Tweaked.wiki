@@ -6,7 +6,7 @@
 
 There are many ways to set up your network physically, but this section will talk about the way I personally went about it.
 
-First, I made a what's called a logical topology[₁](https://github.com/ToasterOvenDev/CC-Tweaked-IP-Network/wiki/Network-Setup/_edit#logical-topology), these[ₑₓ](https://github.com/ToasterOvenDev/CC-Tweaked-IP-Network/wiki/Network-Setup/_edit#examples) are the plans I use to visualize building the network. We'll get on to the second example later and refer back to the first example when talking about IP addressing.
+First, I made a what's called a logical topology[₁](https://github.com/ToasterOvenDev/CC-Tweaked-IP-Network/wiki/Network-Setup/#logical-topology), these[ₑₓ](https://github.com/ToasterOvenDev/CC-Tweaked-IP-Network/wiki/Network-Setup/_edit#examples) are the plans I use to visualize building the network. We'll get on to the second example later and refer back to the first example when talking about IP addressing.
 
 Then, to start the physical setup, I dug 3x3 tunnels underground that act as a way for my wires to access the different endpoints.
 
