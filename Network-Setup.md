@@ -10,7 +10,9 @@ First, I made a what's called a logical topology[₁](https://github.com/Toaster
 
 Then, to start the physical setup, I dug 3x3 tunnels underground that act as a way for my wires to access the different endpoints.
 
-Next is completely optional and only really good if you're on a server or world where you can't trust other players, but you don't actually keep routers close to the endpoints, you keep them in a building only you have access to, and connect them accordingly (much like a real network), this way only wires are exposed and that becomes easy to both protect and fix if something goes wrong. You can do this by making "racks" of devices; the minimum distance to still connect devices with modems is 2 blocks, which, yes, can eventually make the building quite large, but it can be worth it for better security.
+Next is completely optional and only really good if you're on a server or world where you can't trust other players, but you don't actually keep routers close to the endpoints, you keep them in a building only you have access to, and connect them accordingly (much like a real network), this way only wires are exposed and that becomes easy to both protect and fix if something goes wrong. You can do this by making "racks" of devices; the minimum distance to still connect devices with modems is 2 blocks, which, yes, can eventually make the building quite large, but it can be worth it for better security. Another option is to make more smaller ones closer to certain groups of endpoints.
+
+Once you have your ISP building(s) complete, if you had decided to build it, either way, you need to wire up the devices according to the topology you made (Continuing here tomorrow)
 
 #### Examples
  
