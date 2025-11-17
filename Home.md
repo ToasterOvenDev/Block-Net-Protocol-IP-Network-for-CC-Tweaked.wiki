@@ -1,6 +1,11 @@
-# Welcome to the CC-Tweaked-IP-Network wiki!
+# Welcome to the CC: Tweaked IP Network wiki!
 
 This is Lua code for CC: Tweaked, which acts as a simplified IP network. There are Routers and switches that serve as the backbone of the network. 
 Clients and servers act as endpoints, with client applications being launched by the client, along with some more 
 IP-related commands and servers providing services for clients.
 
+* To find out how to use devices, go to [Network Setup](https://github.com/ToasterOvenDev/CC-Tweaked-IP-Network/wiki/Network-Setup#network-setup)
+
+* To find out how to use Servers, go to [Servers](url)
+
+* For other fun things and code explanations go to [Extra](url)
