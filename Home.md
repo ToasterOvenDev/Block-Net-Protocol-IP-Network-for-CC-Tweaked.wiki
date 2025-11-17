@@ -4,6 +4,8 @@ This is Lua code for CC: Tweaked, which acts as a simplified IP network. There a
 Clients and servers act as endpoints, with client applications being launched by the client, along with some more 
 IP-related commands and servers providing services for clients.
 
+* To find out how to use ToasterOvenOS go to [ToasterOvenOS](https://github.com/ToasterOvenDev/CC-Tweaked-IP-Network/wiki/ToasterOvenOS#toasterovenos)
+
 * To find out how to use devices, go to [Network Setup](https://github.com/ToasterOvenDev/CC-Tweaked-IP-Network/wiki/Network-Setup#network-setup)
 
 * To find out how to use Servers, go to [Servers](url)
