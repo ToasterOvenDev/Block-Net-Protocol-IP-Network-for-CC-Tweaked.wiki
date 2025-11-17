@@ -80,9 +80,15 @@ To learn more about routers, head [here](https://github.com/ToasterOvenDev/CC-Tw
 
 You may have noticed that switches don't have an IP address in the table. This is because switches are as lightweight and simple as possible in my network, and all they do is learn about attached devices and forward traffic based on their routing table.
 
+###### Central Routers
+
 In my network, you will almost always need a central router. This is because the way routers work, they don't share their routing table with neighboring routers in the current version; the central router will **have** to know where all subnets are. Meaning in our Small Network example, the central router will know where all the office subnets are (192.168.1-7.0). On the *left* port, the central router will know to send traffic destined for 192.168.1-3.0 for 192.168.4.0; it knows that the network is connected directly on the *back* port, and finally, for subnets 192.168.5-7.0, it knows to send it out the *right* port.
 
-If you have a network that is simply too big to have one central router, you could make a [Central Network](https://github.com/ToasterOvenDev/CC-Tweaked-IP-Network/wiki/Network-Setup/#central-network-topology-example)
+If you have a network that is simply too big to have one central router, you could make a [Central Network](https://github.com/ToasterOvenDev/CC-Tweaked-IP-Network/wiki/Network-Setup/#central-network-topology-example). A central network still has a true central router, but sometimes that central router can be overloaded, so you make it so that more chatty networks are grouped together. Let's say in our example that city 1,2 and city 5 generate much more traffic with each other than they do with any of the other cities, but especially avoiding cities 3,4,7, and generating normal traffic to city 8 and 6 we could easily group them on one side of our central network that way our central router isn't keeping the entire network load on it's back.
+
+In the future, I will add NAT to wired routers to make it less tedious to make a network.
+
+As for other routers that are not central routers, they need to know all subnets that come behind them (behind meaning relative to the central router) and have a default route pointing toward the central router or network (This applies to central networks, too, with all routers pointing to the true central router)
 
 #### Examples
  
