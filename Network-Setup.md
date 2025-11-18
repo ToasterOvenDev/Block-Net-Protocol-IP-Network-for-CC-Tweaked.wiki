@@ -106,7 +106,7 @@ To learn how to configure the devices look at their associated headings on this 
 
 #### Introduction
 
-Routers are definitely the most complex devices you can set up in the BNP network, and it may be confusing when setting up more complex systems such as RIP and DLR
+Routers are definitely the most complex devices you can set up in the BNP network, and it may be confusing when setting up more complex systems such as RIP and DLR (RIP and DLR are not implemented yet)
 
 #### Basic Set up
 
@@ -116,7 +116,49 @@ This section tells what you need to set up for the router to work with the least
 
 ###### BNP
 
+First, to start the setup, you must enter the default password Admin. Sometimes, the display asking for the password is overwritten, but entering the password still works fine.
 
+The router's BNP address is already set up by default as 10.10.10.(computerID) Ex. computer 1 will have 10.10.10.1.
+
+Routers will discover the directly connected devices; switches are invisible to the router's routing table, so devices connected to a switch are seen as directly connected by the router.
+
+If RIP is not enabled, you need to add routes manually and set a default route if it's not a Central Router to know what routes to add, refer back to your logical topology.
+
+And with that, your router should be set up with the least amount of configuration possible for now
+
+##### RIP
+
+The Routing Information Protocol is a way that routers can "talk" to each other and learn each other's routes.
+
+###### Step 1
+To start setting up RIP, first enable it on the router. 
+
+###### Step 2
+Then you need to set the ports that RIP will send updates out of. For example, the Small network's Office 1 Router would only send updates out of the front port, while the Main Network Router would send updates out of its front, back, left, and right ports. In actual RIP, you most likely wouldn't even enable RIP on an endpoint router like the Office 1 Router, since it would only know its network's subnet, and setting up RIP would be more work than just telling the connected Main Network Router about the subnet.
+
+###### Step 3
+Set a distance that the router will advertise its networks. For example, say I want to have a Central Router and I'm configuring a router that is 5 routers away from the central router, I would set my distance to 5, meaning the TTL (Time to Live) would be 5, and it would be 0 by the time the central router receives it and after processing the packet the central router will drop it preventing it from being sent to the other side of the network
+
+##### DLR
+
+Denial of local routing is a way that you can implement security on routers so that unauthorized networks can't access sensitive networks. So, let's say that you need Office 2 to be accessible only by the other Offices owned by Life Co. (Office 1,3,7), you would need to be able to deny anyone who does not match the subnets of Office 1,2,3, and 7. Let's say that Office 4 is owned by a competitor of Life Co., and Life Co. wants to block them from accessing any of their offices, but Office 7 has the public server for Life Co., so they can't only allow their offices again and instead have to specifically block Office 4 from accessing Office 7.
+
+###### Step 1
+Enable DLR on the router for our first example, the whitelist we enable it on Office 2, and for our second example, the blacklist, we enable it on Office 7
+
+###### Step 2
+
+Add subnets to the deny list and enable the deny list as either a whitelist or a blacklist
+
+Example one: We need to add office 1,2,3, and 7 subnets to the deny list, which we will also enable the deny list as a whitelist
+
+Example two: We need to add office 4 to the deny list, which we will also enable the deny list as a blacklist
+
+###### Step 3
+
+Enable DLR on destination ports (Port the packet would exit on Ex. Denies source of 192.168.34, host 192.168.34.1 tries to ping 192.168.2.1 but DLR is enabled on the port facing the 192.168.2 network so it gets denied and 192.168.34.1 never gets a ping reply because 192.168.2.1 never got the ping)
+
+We now need to tell DLR which ports to apply the denial to our Office 2 we apply it to the port facing the Office Network (Back) and for our office 7 we apply it to the
 
 ### Switches
 
