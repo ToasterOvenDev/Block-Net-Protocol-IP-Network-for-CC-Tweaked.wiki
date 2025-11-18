@@ -8,7 +8,7 @@
 
 There are many ways to set up your network physically, but this section will talk about the way I personally went about it.
 
-First, I made a what's called a logical topology[₁](https://github.com/ToasterOvenDev/CC-Tweaked-IP-Network/wiki/Network-Setup/#logical-topology), these[ₑₓ](https://github.com/ToasterOvenDev/CC-Tweaked-IP-Network/wiki/Network-Setup/#examples) are the plans I use to visualize building the network. We'll get on to the second example later and refer back to the first example when talking about IP addressing.
+First, I made a what's called a logical topology[₁](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#logical-topology), these[ₑₓ](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#examples) are the plans I use to visualize building the network. We'll get on to the second example later and refer back to the first example when talking about IP addressing.
 
 ###### Physical setup
 
@@ -20,7 +20,7 @@ Next is completely optional and only really good if you're on a server or world 
 
 Once you have your ISP building(s) complete, if you have decided to build it, either way, you need to wire up the devices according to the topology you made, and then you need to make an IP addressing scheme. In my network, you don't actually need to follow any real addressing scheme like in real life; you just need 4 numbers separated by '.' like so '192.168.1.1', but if you wanted to, you could also use something like '5649.4987.2135.6781' or '1.4.9.7', but personally, I prefer to follow normal IP conventions like the first example.
 
-To teach how I made an addressing scheme, we'll look at the Small Network Topology [here](https://github.com/ToasterOvenDev/CC-Tweaked-IP-Network/wiki/Network-Setup/#examples) 
+To teach how I made an addressing scheme, we'll look at the Small Network Topology [here](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#examples) 
 
 To make it easy to visualize, I put my addressing scheme in a table like so:
 
@@ -74,9 +74,9 @@ To make it easy to visualize, I put my addressing scheme in a table like so:
 
 `Server                    192.168.1.4`
 
-Routers automatically generate their IP address by first using '10.10.10.' and then attaching their computer ID on the end, so when you start to set up devices, you don't need to set their IPs if you don't care that their IPs are all on the same subnet[₂](https://github.com/ToasterOvenDev/CC-Tweaked-IP-Network/wiki/Network-Setup/#subnet).
+Routers automatically generate their IP address by first using '10.10.10.' and then attaching their computer ID on the end, so when you start to set up devices, you don't need to set their IPs if you don't care that their IPs are all on the same subnet[₂](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#subnet).
 
-To learn more about routers, head [here](https://github.com/ToasterOvenDev/CC-Tweaked-IP-Network/wiki/Network-Setup/#routers)
+To learn more about routers, head [here](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#routers)
 
 You may have noticed that switches don't have an IP address in the table. This is because switches are as lightweight and simple as possible in my network, and all they do is learn about attached devices and forward traffic based on their routing table.
 
@@ -84,7 +84,7 @@ You may have noticed that switches don't have an IP address in the table. This i
 
 In my network, you will almost always need a central router. This is because the way routers work, they don't share their routing table with neighboring routers in the current version; the central router will **have** to know where all subnets are. Meaning in our Small Network example, the central router will know where all the office subnets are (192.168.1-7.0). On the *left* port, the central router will know to send traffic destined for 192.168.1-3.0 for 192.168.4.0; it knows that the network is connected directly on the *back* port, and finally, for subnets 192.168.5-7.0, it knows to send it out the *right* port.
 
-If you have a network that is simply too big to have one central router, you could make a [Central Network](https://github.com/ToasterOvenDev/CC-Tweaked-IP-Network/wiki/Network-Setup/#central-network-topology-example). A central network still has a true central router, but sometimes that central router can be overloaded, so you make it so that more chatty networks are grouped together. Let's say in our example that city 1,2 and city 5 generate much more traffic with each other than they do with any of the other cities, but especially avoiding cities 3,4,7, and generating normal traffic to city 8 and 6 we could easily group them on one side of our central network that way our central router isn't keeping the entire network load on it's back.
+If you have a network that is simply too big to have one central router, you could make a [Central Network](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#central-network-topology-example). A central network still has a true central router, but sometimes that central router can be overloaded, so you make it so that more chatty networks are grouped together. Let's say in our example that city 1,2 and city 5 generate much more traffic with each other than they do with any of the other cities, but especially avoiding cities 3,4,7, and generating normal traffic to city 8 and 6 we could easily group them on one side of our central network that way our central router isn't keeping the entire network load on it's back.
 
 In the future, I will add NAT to wired routers to make it less tedious to make a network.
 
