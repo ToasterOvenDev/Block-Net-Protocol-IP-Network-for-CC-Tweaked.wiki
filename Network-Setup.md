@@ -104,7 +104,19 @@ To learn how to configure the devices look at their associated headings on this 
 
 ### Routers
 
+#### Introduction
 
+Routers are definitely the most complex devices you can set up in the BNP network, and it may be confusing when setting up more complex systems such as RIP and DLR
+
+#### Basic Set up
+
+###### Desc
+
+This section tells what you need to set up for the router to work with the least amount of setup possible
+
+###### IP
+
+This section tells IP set up
 
 ### Switches
 
