@@ -8,7 +8,7 @@
 
 There are many ways to set up your network physically, but this section will talk about the way I personally went about it.
 
-First, I made a what's called a logical topology[₁](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#logical-topology), these[ₑₓ](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#examples) are the plans I use to visualize building the network. We'll get on to the second example later and refer back to the first example when talking about IP addressing.
+First, I made a what's called a logical topology[₁](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#logical-topology), these[ₑₓ](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#examples) are the plans I use to visualize building the network. We'll get on to the second example later and refer back to the first example when talking about BNP addressing.
 
 ###### Physical setup
 
@@ -16,15 +16,15 @@ Then, to start the physical setup, I dug 3x3 tunnels underground that act as a w
 
 Next is completely optional and only really good if you're on a server or world where you can't trust other players, but you don't actually keep routers close to the endpoints, you keep them in a building only you have access to, and connect them accordingly (much like a real network), this way only wires are exposed and that becomes easy to both protect and fix if something goes wrong. You can do this by making "racks" of devices; the minimum distance to still connect devices with modems is 2 blocks, which, yes, can eventually make the building quite large, but it can be worth it for better security. Another option is to make more smaller ones closer to certain groups of endpoints.
 
-###### IP Addressing
+###### BNP Addressing
 
-Once you have your ISP building(s) complete, if you have decided to build it, either way, you need to wire up the devices according to the topology you made, and then you need to make an IP addressing scheme. In my network, you don't actually need to follow any real addressing scheme like in real life; you just need 4 numbers separated by '.' like so '192.168.1.1', but if you wanted to, you could also use something like '5649.4987.2135.6781' or '1.4.9.7', but personally, I prefer to follow normal IP conventions like the first example.
+Once you have your ISP building(s) complete, if you have decided to build it, either way, you need to wire up the devices according to the topology you made, and then you need to make a BNP addressing scheme. In my network, you don't actually need to follow any real addressing scheme like in real life; you just need 4 numbers separated by '.' like so '192.168.1.1', but if you wanted to, you could also use something like '5649.4987.2135.6781' or '1.4.9.7', but personally, I prefer to follow normal IP conventions like the first example.
 
 To teach how I made an addressing scheme, we'll look at the Small Network Topology [here](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#examples) 
 
 To make it easy to visualize, I put my addressing scheme in a table like so:
 
-`Device Name               IP Address `
+`Device Name               BNP Address`
 
 `ROUTERS                              `
 
@@ -74,11 +74,11 @@ To make it easy to visualize, I put my addressing scheme in a table like so:
 
 `Server                    192.168.1.4`
 
-Routers automatically generate their IP address by first using '10.10.10.' and then attaching their computer ID on the end, so when you start to set up devices, you don't need to set their IPs if you don't care that their IPs are all on the same subnet[₂](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#subnet).
+Routers automatically generate their BNP address by first using '10.10.10.' and then attaching their computer ID on the end, so when you start to set up devices, you don't need to set their BNPs if you don't care that their BNPs are all on the same subnet[₂](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#subnet).
 
 To learn more about routers, head [here](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#routers)
 
-You may have noticed that switches don't have an IP address in the table. This is because switches are as lightweight and simple as possible in my network, and all they do is learn about attached devices and forward traffic based on their routing table.
+You may have noticed that switches don't have an BNP address in the table. This is because switches are as lightweight and simple as possible in my network, and all they do is learn about attached devices and forward traffic based on their routing table.
 
 ###### Central Routers
 
@@ -114,9 +114,9 @@ Routers are definitely the most complex devices you can set up in the BNP networ
 
 This section tells what you need to set up for the router to work with the least amount of setup possible
 
-###### IP
+###### BNP
 
-This section tells IP set up
+
 
 ### Switches
 
@@ -136,5 +136,5 @@ This section tells IP set up
 Simplified view of a network that only takes into consideration connections and not actual real-world locations, used for plans and troubleshooting problems in real life. In my case, I just used it for planning.
 
 #### Subnet
-In real life, this is a complicated thing that just makes it easy to route things. In my network, subnets are just the first 3 numbers in the IP address.
+In real life, this is a complicated thing that just makes it easy to route things. In my network, subnets are just the first 3 numbers in the BNP address.
 ex. the subnet of 192.168.34.14 is 192.168.34
