@@ -194,7 +194,7 @@ A ToasterOvenOS wireless version does not exist right now.
 
 ### Cell Towers
 
-Cell Towers are kinda like routers, but wireless, they don't require much set up and they won't have a DLR or RIP since they should ALWAYS be directly connected to a Router and once I have the wireless network complete and integrated into the wired network all Cell Tower addresses should be 80.80.80.ComputerID since they use NAT and the entire Wired network will have to know where each Cell Tower is on their side of the central router if not where ALL Cell Towers are
+Cell Towers are kinda like routers, but wireless, they don't require much set up and they won't have a DLR or RIP since they should ALWAYS be directly connected to a Router and once I have the wireless network complete and integrated into the wired network all Cell Tower addresses should be 80.80.80.ComputerID since they use NAT and the entire Wired network will have to know where each Cell Tower is on their side of the central router if not where ALL Cell Towers are.
 
 # Glossary
 
