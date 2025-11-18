@@ -160,17 +160,41 @@ Enable DLR on destination ports (Port the packet would exit on Ex. Denies source
 
 We now need to tell DLR which ports to apply the denial to our Office 2 we apply it to the port facing the Office Network (Back) and for our office 7 we apply it to the
 
+##### NAT
+
+Just need to enable NAT the rest is completely automatic
+
 ### Switches
 
+Switches are decently simple to set up and most of their commands are for debugging and troubleshooting, 'clear' and 'show' are commands that won't often be used unless you're changing/removing devices connected to the switch, 'defaultroute' is the only command you need to set up as long as you're turning the switch on last you need to provide it with the side to send unmatched traffic and the channel of the router or switch connected on that side, if you didn't turn on the switch last you also should run the 'discover' command which will send out the switches hello packets to discover connected devices
+
+Switches try to save as much bandwidth as possible and also try to be as fast as possible while still not being reckless so they don't send out periodic hellos, and there is no need to set up any more after the switches know about all connected devices since switches already share their routing tables with each other automatically 
+
 ### Clients
+
+Clients don't need much set up at all, and if you're using ToasterOvenOS it become trivial to set up a client.
+
+Once you set an IP for a client they are completely set up and have full functionality with the rest of the network
 
 ### Servers
 
+Servers have varied levels of set-up difficulty and because they have so much variability there is a page for setting up each server [here](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Servers)
+
+All servers will need an BNP address and if you want to follow my addressing conventions it should follow the 201.200._._ format, but obviously if you want to attach the server to a network that already has a subnet it can't follow this convention
+
 ## Wireless
+
+Wireless is extremely primitive compared to the wired network at the current moment, but that is planned to be fixed once I have the wired network where I want it to be.
 
 ### Clients
 
+Wireless clients have the same functionality as the wired client and is also set up once you add a BNP.
+
+A ToasterOvenOS wireless version does not exist right now.
+
 ### Cell Towers
+
+Cell Towers are kinda like routers, but wireless, they don't require much set up and they won't have a DLR or RIP since they should ALWAYS be directly connected to a Router and once I have the wireless network complete and integrated into the wired network all Cell Tower addresses should be 80.80.80.ComputerID since they use NAT and the entire Wired network will have to know where each Cell Tower is on their side of the central router if not where ALL Cell Towers are
 
 # Glossary
 
