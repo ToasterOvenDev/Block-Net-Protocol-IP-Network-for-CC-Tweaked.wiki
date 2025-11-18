@@ -1,5 +1,8 @@
 # Network Setup
 
+###### Disclaimer
+There are features and systems listed in this wiki that are not yet implemented or made look in [roadmap](https://github.com/users/ToasterOvenDev/projects/1/views/4) to see what's actually done.
+
 ## Wired
 
 ### Network Topology
