@@ -17,7 +17,7 @@ First, I made a what's called a logical topology[₁](https://github.com/Toaster
 
 Then, to start the physical setup, I dug 3x3 tunnels underground that act as a way for my wires to access the different endpoints.
 
-Next is completely optional and only really good if you're on a server or world where you can't trust other players, but you don't actually keep routers close to the endpoints, you keep them in a building only you have access to, and connect them accordingly (much like a real network), this way only wires are exposed and that becomes easy to both protect and fix if something goes wrong. You can do this by making "racks" of devices; the minimum distance to still connect devices with modems is 2 blocks, which, yes, can eventually make the building quite large, but it can be worth it for better security. Another option is to make more smaller ones closer to certain groups of endpoints.
+Next is completely optional and only really good if you're on a server or world where you can't trust other players, but you don't actually keep routers close to the endpoints. You keep them in a building only you have access to, and connect them accordingly (much like a real network). This way only wires are exposed and it becomes easy to both protect and fix if something goes wrong. You can do this by making "racks" of devices; the minimum distance to still connect devices with modems is 2 blocks, which, yes, can eventually make the building quite large, but it can be worth it for better security. Another option is to make more smaller ones closer to certain groups of endpoints[₃](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#examples).
 
 ###### BNP Addressing
 
@@ -295,3 +295,6 @@ Simplified view of a network that only takes connections into consideration and 
 #### Subnet
 In real life, this is a complicated thing that just makes it easy to route things. In my network, subnets are just the first 3 numbers in the BNP address.
 ex. the subnet of 192.168.34.14 is 192.168.34
+
+#### Endpoint
+A endpoint is where users interact with the network, this is usually a computer, but it can also be a server. A endpoint router is just the router that endpoints are directly connected to. ie. the Office 1 router in the example
