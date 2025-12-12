@@ -21,7 +21,7 @@ Next is completely optional and only really good if you're on a server or world 
 
 ###### BNP Addressing
 
-Once you have your ISP building(s) complete, if you have decided to build it, either way, you need to wire up the devices according to the topology you made, and then you need to make a BNP addressing scheme. In my network, you don't actually need to follow any real addressing scheme like in real life; you just need 4 numbers separated by '.' like so '192.168.1.1', but if you wanted to, you could also use something like '5649.4987.2135.6781' or '1.4.9.7', but personally, I prefer to follow normal IP conventions like the first example.
+Once you have your ISP building(s) complete (if you decided to build it) you need to wire up the devices according to the topology you made, and then you need to make a BNP addressing scheme. In my network, you don't actually need to follow any real addressing scheme like in real life; you just need 4 numbers separated by '.' like so '192.168.1.1', but if you wanted to, you could also use something like '5649.4987.2135.6781' or '1.4.9.7', but personally, I prefer to follow normal IP conventions like the first example.
 
 To teach how I made an addressing scheme, we'll look at the Small Network Topology [here](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#examples) 
 
