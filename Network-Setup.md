@@ -119,20 +119,20 @@ Devices set up
 
 #### Introduction
 
-Routers are definitely the most complex devices you can set up in the BNP network, and it may be confusing when setting up more complex systems such as RIP and DLR (RIP and DLR are not implemented yet)
+Routers are definitely the most complex devices you can set up in the BNP network, and it may be confusing when setting up more complex systems such as RDP and DLR (RDP and DLR are not implemented yet)
 
 #### Basic Set up
 
 ###### Desc
 
-This section tells what you need to set up for the router to work with the least amount of setup possible
+This section tells what you need to set up for the router to work with the least amount of setup possible.
 
 ###### BNP
 
-First, to start the setup, you must enter the default password Admin. Sometimes, the display asking for the password is overwritten, but entering the password still works fine.
+First, to start the setup, you must enter the default password 'Admin'. Sometimes, the display asking for the password is overwritten, but entering the password still works fine.
 
 The router's BNP address is already set up by default as 10.10.10.(computerID) Ex. computer 1 will have 10.10.10.1.
-Important Note: Routers learn subnets automatically, but learning the Main Router Subnet (10.10.10) would mess certain routes up, so they are ignored, if you want to change the subnet that the router's ignore you can edit the router file and change the variable routerNet to whatever you want
+Important Note: Routers learn subnets automatically, but learning the Main Router Subnet (10.10.10) would mess certain routes up, so they are ignored. If you want to change the subnet that the router's ignore you can edit the router file and change the variable routerNet to whatever you want.
 
 Routers will discover the directly connected devices; switches are invisible to the router's routing table, so devices connected to a switch are seen as directly connected by the router.
 
@@ -260,6 +260,8 @@ Enable NAT, duh.
 You **MUST** define all ports as either an inside port or an outside port, port being a side that has a modem connected, if you skip this step the NAT translations will never take place and could ruin connectivity
 
 ### Switches
+
+Switches are like really primitive Routers, they know directly connected devices and how to route traffic, but to keep them lightweight they act invisible to any logic that any other devices do.
 
 Switches are decently simple to set up and most of their commands are for debugging and troubleshooting, 'clear' and 'show' are commands that won't often be used unless you're changing/removing devices connected to the switch, 'defaultroute' is the only command you need to set up as long as you're turning the switch on last, you need to provide it with the side to send unmatched traffic and the channel of the router or switch connected on that side, if you didn't turn on the switch last you also should run the 'discover' command which will send out the switches hello packets to discover connected devices
 
