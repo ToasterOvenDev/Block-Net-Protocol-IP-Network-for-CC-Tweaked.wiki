@@ -122,56 +122,138 @@ This section tells what you need to set up for the router to work with the least
 First, to start the setup, you must enter the default password Admin. Sometimes, the display asking for the password is overwritten, but entering the password still works fine.
 
 The router's BNP address is already set up by default as 10.10.10.(computerID) Ex. computer 1 will have 10.10.10.1.
+Important Note: Routers learn subnets automatically, but learning the Main Router Subnet (10.10.10) would mess certain routes up, so they are ignored, if you want to change the subnet that the router's ignore you can edit the router file and change the variable routerNet to whatever you want
 
 Routers will discover the directly connected devices; switches are invisible to the router's routing table, so devices connected to a switch are seen as directly connected by the router.
 
-If RIP is not enabled, you need to add routes manually and set a default route if it's not a Central Router to know what routes to add, refer back to your logical topology.
+If RDP is not enabled, you need to add routes manually (and set a default route if it's not a Central Router), to know what routes to add, refer back to your logical topology.
 
-And with that, your router should be set up with the least amount of configuration possible for now
+And with that, your router should be set up with the least amount of configuration possible for now.
 
-##### RIP
+##### RDP
 
-The Routing Information Protocol is a way that routers can "talk" to each other and learn each other's routes.
+The Route Discovery Protocol is a way that routers can "talk" to each other and learn each other's routes.
 
 ###### Step 1
-To start setting up RIP, first enable it on the router. 
+To start setting up RDP, first enable it on the router. You can enable full mode which will make the router both send replies to requests and read the data sent in the RDP Hello packets. You can also enable a listen mode where they will ignore requests to send their routing tables, but still read the data sent in RDP Hello packets when it sends it's own RDP requests.
+
+Why would I want listener mode?
+
+RDP is a simple implementation of it's real life counterparts, and it has no way to verify if routes are actually working, sometimes you need a router to not send it's routing information because it's a central decision making router that most routers point to with default routes, so telling the neighboring routers that it know where everything is wastes bandwidth and storage on computers.
 
 ###### Step 2
-Then you need to set the ports that RIP will send updates out of. For example, the Small network's Office 1 Router would only send updates out of the front port, while the Main Network Router would send updates out of its front, back, left, and right ports. In actual RIP, you most likely wouldn't even enable RIP on an endpoint router like the Office 1 Router, since it would only know its network's subnet, and setting up RIP would be more work than just telling the connected Main Network Router about the subnet.
+Then you need to set the ports that RDP will send updates out of.
 
-###### Step 3
-Set a distance that the router will advertise its networks. For example, say I want to have a Central Router and I'm configuring a router that is 5 routers away from the central router, I would set my distance to 5, meaning the TTL (Time to Live) would be 5, and it would be 0 by the time the central router receives it and after processing the packet the central router will drop it preventing it from being sent to the other side of the network
+For example, the Small network's Office 1 Router would only send updates out of the front port, while the Main Network Router would send updates out of its front, back, left, and right ports. In an actual network, you most likely wouldn't even enable RDP on an endpoint router like the Office 1 Router, since it would only know its network's subnet, and setting up RDP would be more work than just telling the connected Main Network Router about the subnet.
 
 ##### DLR
 
-Denial of local routing is a way that you can implement security on routers so that unauthorized networks can't access sensitive networks. So, let's say that you need Office 2 to be accessible only by the other Offices owned by Life Co. (Office 1,3,7), you would need to be able to deny anyone who does not match the subnets of Office 1,2,3, and 7. Let's say that Office 4 is owned by a competitor of Life Co., and Life Co. wants to block them from accessing any of their offices, but Office 7 has the public server for Life Co., so they can't only allow their offices again and instead have to specifically block Office 4 from accessing Office 7.
+Denial of local routing is a way that you can implement security on routers so that unauthorized networks can't access sensitive networks. This is a very simple implementation of the real life technology of ACL's.
 
 ###### Step 1
-Enable DLR on the router for our first example, the whitelist we enable it on Office 2, and for our second example, the blacklist, we enable it on Office 7
+Add subnets or hosts to the deny list
+
+Subnet example: 192.168.1.0 (any address that matches up until the 0 will be denied)
+Host example: 201.200.10.1 (Only this specific address will be denied)
 
 ###### Step 2
+Enable the deny list as either a whitelist or a blacklist
 
-Add subnets to the deny list and enable the deny list as either a whitelist or a blacklist
-
-Example one: We need to add office 1,2,3, and 7 subnets to the deny list, which we will also enable the deny list as a whitelist
-
-Example two: We need to add office 4 to the deny list, which we will also enable the deny list as a blacklist
+Important Note:
+Make sure you add the connected subnets to the deny list if you use it as a whitelist, example Office 2 router needs to have 192.168.2.0 in their deny list if they add a whitelist DLR, and if you want the router to respond to HELLO's then you must also add the connected router subnets in the example Office 2 router would add 10.10.10 to the deny list to respond to HELLO's
+Vise versa for Blacklist, make sure NOT to add the connected subnets
 
 ###### Step 3
+Now that you have your DLR set up and made sure that you're not denying all connectivity to the connected subnets you can enable it, to do this you must choose to deny by either source or destination address
 
-Enable DLR on destination ports (Port the packet would exit on Ex. Denies source of 192.168.34, host 192.168.34.1 tries to ping 192.168.2.1 but DLR is enabled on the port facing the 192.168.2 network so it gets denied and 192.168.34.1 never gets a ping reply because 192.168.2.1 never got the ping)
+###### source blacklist example
 
-We now need to tell DLR which ports to apply the denial to our Office 2 we apply it to the port facing the Office Network (Back) and for our office 7 we apply it to the
+We want to deny traffic from Office 1 to Office 2, we put the deny list on Office 2 router because we want to stop Office 1 from reaching Office 2 without cutting them off from the entire network
+
+First we need to add the office 1 subnet to the Office 2 router 'add 192.168.1.0'
+
+Next we need to tell the router that the deny list we built is a blacklist 'blacklist'
+
+Finally we enable the deny list by telling the router to deny entries in the deny list by source 'deny src'
+
+`add 192.168.1.0`
+
+`blacklist      `
+
+`deny src       `
+
+###### source whitelist example
+
+We want to only let Office 7 communicate with Office 3, we apply these commands to the Office 3 router because we don't want Office 7 to lose connectivity to the other networks, just making it the only network able to communicate with Office 3
+
+First we need to build the deny list, we have to make sure the router can still detect the hosts in Office 3 by allowing the Office 3 subnet 192.168.3.0 and then we need to allow the router detect the Main Network and vise versa by allowing the router network 10.10.10.0 finally we need Office 7 to be able to pass through the router by allowing 192.168.7.0 'add 192.168.3.0' 'add 10.10.10.0' 'add 192.168.7.0'
+
+next we tell the router that the deny list is a whitelist 'whitelist'
+
+Finally we enable the deny list by telling the router to allow entries in the deny list by source 'deny src'
+
+`add 192.168.3.0`
+
+`add 10.10.10.0 `
+
+`add 192.168.7.0`
+
+`whitelist      `
+
+`deny src       `
+
+###### destination blacklist example
+
+We want to stop employees in Office 5 from accessing the game servers that exist in Office 4, we apply this to Office 5 to waste as little bandwidth as possible
+
+First we need to add the office 4 game server to the Office 5 router 'add 192.168.4.14'
+
+Next we need to tell the router that the deny list we built is a blacklist 'blacklist'
+
+Finally we enable the deny list by telling the router to deny entries in the deny list by destination 'deny dst'
+
+`add 192.168.4.14`
+
+`blacklist      `
+
+`deny dst       `
+
+###### destination whitelist example
+
+We want to only let Office 6 communicate with Office 1, we apply these commands to the Office 6 router because we want to save as much bandwidth as possible
+
+First we need to build the deny list, we have to make sure the router can still process/forward broadcast packets so we must add 0 to the denyList, we also need it to process it's own packets so we have to allow the subnet to be reached by adding 192.168.6.0 to the deny list and finally we add Office 1 to the deny list so Office 6 can reach them 'add 0' 'add 192.168.6.0' 'add 192.168.1.0'
+
+next we tell the router that the deny list is a whitelist 'whitelist'
+
+Finally we enable the deny list by telling the router to allow entries in the deny list by source 'deny dst'
+
+`add 0`
+
+`add 192.168.6.0 `
+
+`add 192.168.1.0`
+
+`whitelist      `
+
+`deny dst       `
 
 ##### NAT
 
-Just need to enable NAT the rest is completely automatic
+###### Step 1
+change the default BNP to something that does **NOT** include "10.10.10" as the subnet, this is because routers explicitly ignore the 10.10.10 subnet when learning routes since they can be connected to routers on more than one port, and could mess up the routing table
+
+###### Step 2
+Enable NAT, duh.
+
+###### Step 3
+You **MUST** define all ports as either an inside port or an outside port, port being a side that has a modem connected, if you skip this step the NAT translations will never take place and could ruin connectivity
 
 ### Switches
 
-Switches are decently simple to set up and most of their commands are for debugging and troubleshooting, 'clear' and 'show' are commands that won't often be used unless you're changing/removing devices connected to the switch, 'defaultroute' is the only command you need to set up as long as you're turning the switch on last you need to provide it with the side to send unmatched traffic and the channel of the router or switch connected on that side, if you didn't turn on the switch last you also should run the 'discover' command which will send out the switches hello packets to discover connected devices
+Switches are decently simple to set up and most of their commands are for debugging and troubleshooting, 'clear' and 'show' are commands that won't often be used unless you're changing/removing devices connected to the switch, 'defaultroute' is the only command you need to set up as long as you're turning the switch on last, you need to provide it with the side to send unmatched traffic and the channel of the router or switch connected on that side, if you didn't turn on the switch last you also should run the 'discover' command which will send out the switches hello packets to discover connected devices
 
-Switches try to save as much bandwidth as possible and also try to be as fast as possible while still not being reckless so they don't send out periodic hellos, and there is no need to set up any more after the switches know about all connected devices since switches already share their routing tables with each other automatically 
+Switches try to save as much bandwidth as possible and also try to be as fast as possible while still not being reckless so they don't send out periodic hellos, and there is no need to set up any more after the switches know about all connected devices since switches already share their routing tables with each other automatically
 
 ### Clients
 
