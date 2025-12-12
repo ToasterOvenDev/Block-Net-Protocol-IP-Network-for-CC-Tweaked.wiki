@@ -15,9 +15,9 @@ First, I made a what's called a logical topology[₁](https://github.com/Toaster
 
 ###### Physical setup
 
-Then, to start the physical setup, I dug 3x3 tunnels underground that act as a way for my wires to access the different endpoints.
+Then, to start the physical setup, I dug 3x3 tunnels underground that act as a way for my wires to access the different endpoints[₃](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#examples).
 
-Next is completely optional and only really good if you're on a server or world where you can't trust other players, but you don't actually keep routers close to the endpoints. You keep them in a building only you have access to, and connect them accordingly (much like a real network). This way only wires are exposed and it becomes easy to both protect and fix if something goes wrong. You can do this by making "racks" of devices; the minimum distance to still connect devices with modems is 2 blocks, which, yes, can eventually make the building quite large, but it can be worth it for better security. Another option is to make more smaller ones closer to certain groups of endpoints[₃](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#examples).
+Next is completely optional and only really good if you're on a server or world where you can't trust other players, but you don't actually keep routers close to the endpoints. You keep them in a building only you have access to, and connect them accordingly (much like a real network). This way only wires are exposed and it becomes easy to both protect and fix if something goes wrong. You can do this by making "racks" of devices; the minimum distance to still connect devices with modems is 2 blocks, which, yes, can eventually make the building quite large, but it can be worth it for better security. Another option is to make more smaller ones closer to certain groups of endpoints.
 
 ###### BNP Addressing
 
