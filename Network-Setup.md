@@ -87,7 +87,7 @@ You may have noticed that switches don't have an BNP address in the table. This 
 
 Central Routers can be useful for simpler set up with the trade off of more work, the central router will need to know where **all** subnets are.
 
-Meaning in our Small Network example, the central router will know where all the office subnets are (192.168.1-7.0). On the *left* port, the central router will know to send traffic destined for 192.168.1-3.0 for 192.168.4.0; it knows that the network is connected directly on the *back* port, and finally, for subnets 192.168.5-7.0, it knows to send it out the *right* port.
+Meaning in our Small Network example, the central router will know where all the office subnets are (192.168.1-7.0). On the *left* port, the central router will know to send traffic destined for 192.168.1-3.0. For the 192.168.4.0 subnet, it knows that the network is connected directly on the *back* port, and finally, for subnets 192.168.5-7.0, it knows to send it out the *right* port.
 
 If you have a network that is simply too big to have one central router, you could make a [Central Network](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#central-network-topology-example). A central network still has a true central router, but sometimes that central router can be overloaded, so you make it so that more chatty networks are grouped together. 
 
