@@ -1,3 +1,6 @@
+# WARNING
+**This information is outdated, and I am currently in the process of doing an overhaul of ToasterOvenOS, the new version will have many more features and will run on basalt version 2**
+
 # Introduction
 
 ToasterOvenOS is just a GUI version of Client that I've dubbed ToasterOvenOS
