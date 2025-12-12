@@ -91,14 +91,18 @@ Meaning in our Small Network example, the central router will know where all the
 
 If you have a network that is simply too big to have one central router, you could make a [Central Network](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#central-network-topology-example). A central network still has a true central router, but sometimes that central router can be overloaded, so you make it so that more chatty networks are grouped together. 
 
-Let's say in our example that city 1,2 and city 5 generate much more traffic with each other than they do with any of the other cities, but especially avoiding cities 3,4,7, and generating normal traffic to city 8 and 6 we could easily group them on one side of our central network that way our central router isn't keeping the entire network load on it's back.
+Let's say in our example that cities 1,2 and 5 generate much more traffic with each other than they do with any of the other cities, they do not send much traffic to cities 3,4,7, and generate normal traffic to city 8 and 6 we could easily group them on one side of our central network that way our central router isn't keeping the entire network load on it's back.
 
 As for other routers that are not central routers, they need to know all subnets that come behind them (behind meaning relative to the central router) and have a default route pointing toward the central router or network (This applies to central networks, too, with all routers pointing to the true central router)
 
 Devices set up
+
 [Routers](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#Routers)
+
 [Switches](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#Switches)
+
 [Clients](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#Clients)
+
 [Servers](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#Servers)
 
 #### Examples
