@@ -290,7 +290,7 @@ Cell Towers are kinda like routers, but wireless, they don't require much set up
 # Glossary
 
 #### Logical topology
-Simplified view of a network that only takes into consideration connections and not actual real-world locations, used for plans and troubleshooting problems in real life. In my case, I just used it for planning.
+Simplified view of a network that only takes connections into consideration and not actual real-world locations, used for plans and troubleshooting problems in real life. In my case, I just used it for planning.
 
 #### Subnet
 In real life, this is a complicated thing that just makes it easy to route things. In my network, subnets are just the first 3 numbers in the BNP address.
