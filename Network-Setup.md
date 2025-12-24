@@ -11,7 +11,7 @@ There are features and systems listed in this wiki that are not yet implemented 
 
 There are many ways to set up your network physically, but this section will talk about the way I personally went about it.
 
-First, I made a what's called a logical topology[₁](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#logical-topology), these[ₑₓ](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#examples) are the plans I use to visualize building the network. We'll get on to the second example later and refer back to the first example when talking about BNP addressing.
+First, I made a what's called a logical topology[₁](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#logical-topology), these[ₑₓ](https://github.com/ToasterOvenDev/Block-Net-Protocol-IP-Network-for-CC-Tweaked/wiki/Network-Setup/#examples) are the plans I use to visualize building the network. We'll get on to the second example later and refer back to the first example when talking about BNP addressing. [This website](https://isoflow.io) could help with the making of the topology.
 
 ###### Physical setup
 
