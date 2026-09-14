@@ -119,7 +119,7 @@ Devices set up
 
 #### Introduction
 
-Routers are definitely the most complex devices you can set up in the BNP network, and it may be confusing when setting up more complex systems such as RDP and DLR (RDP and DLR are not implemented yet)
+Routers are definitely the most complex devices you can set up in the BNP network, and it may be confusing when setting up more complex systems such as RDP, NAT, and DLR (RDP, NAT, and DLR are not implemented on Stable Version)
 
 #### Basic Set up
 
